@@ -1,1 +1,545 @@
-/* You can add global styles to this file, and also import other style files */
+
+:root {
+  --fundo: #0d1420;
+  --superficie: #111827;
+  --cartao: #1e293b;
+  --borda: #334155;
+
+  --primaria: #3b82f6;
+  --primaria-hover: #2563eb;
+
+  --texto: #f8fafc;
+  --texto-secundario: #94a3b8;
+
+  --amarelo: #eab308;
+  --verde: #22c55e;
+  --vermelho: #ef4444;
+  --laranja: #f97316;
+  --roxo: #a78bfa;
+
+  color-scheme: dark;
+}
+
+/* Configuração global */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 18px;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--fundo);
+  color: var(--texto);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+app-root {
+  display: block;
+  min-height: 100vh;
+}
+
+/* Tipografia */
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+p {
+  font-size: 1rem;
+}
+
+small {
+  font-size: 0.85rem;
+}
+
+a {
+  color: var(--primaria);
+  text-decoration: none;
+}
+
+/* Formulários */
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+  color: var(--texto);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--primaria);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Barra de rolagem */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--fundo);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--borda);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Responsividade global */
+
+@media (min-width: 1920px) {
+  html {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 1024px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+}
+
+/* =================================
+   MENU DE NAVEGAÇÃO
+================================= */
+
+app-menu nav,
+app-menu .menu,
+app-menu .navbar {
+  min-height: 80px !important;
+  padding: 16px 32px !important;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+app-menu .logo {
+  font-size: 30px !important;
+  font-weight: 800;
+}
+
+app-menu a {
+  font-size: 17px !important;
+}
+
+app-menu button {
+  font-size: 16px !important;
+  padding: 10px 18px !important;
+}
+
+app-menu .avatar {
+  width: 42px !important;
+  height: 42px !important;
+  font-size: 18px !important;
+}
+
+/* =================================
+   PÁGINAS PRINCIPAIS
+================================= */
+
+app-inicio .conteudo,
+app-inicio .container,
+app-inicio main,
+app-biblioteca .conteudo,
+app-biblioteca main,
+app-pesquisa .conteudo,
+app-pesquisa .container,
+app-pesquisa main {
+  width: 94% !important;
+  max-width: 1600px !important;
+  margin: 0 auto !important;
+  padding: 36px 24px !important;
+}
+
+app-inicio h1,
+app-biblioteca h1,
+app-pesquisa h1 {
+  font-size: 38px !important;
+}
+
+app-inicio h2,
+app-biblioteca h2,
+app-pesquisa h2 {
+  font-size: 26px;
+}
+
+app-inicio p,
+app-biblioteca p,
+app-pesquisa p {
+  font-size: 17px;
+}
+
+/* =================================
+   DASHBOARD
+================================= */
+
+app-inicio .boas-vindas,
+app-inicio .banner,
+app-inicio .banner-boas-vindas {
+  padding: 40px !important;
+  min-height: 210px;
+  border-radius: 16px;
+}
+
+app-inicio .estatisticas,
+app-inicio .grade-estatisticas {
+  gap: 24px !important;
+}
+
+app-inicio .cartao-estatistica,
+app-inicio .card-estatistica,
+app-inicio .estatistica {
+  min-height: 135px;
+  padding: 24px !important;
+}
+
+app-inicio .valor,
+app-inicio .numero,
+app-inicio .valor-estatistica {
+  font-size: 42px !important;
+}
+
+app-inicio .rotulo,
+app-inicio .label {
+  font-size: 16px !important;
+}
+
+app-inicio .recentes,
+app-inicio .jogos-recentes {
+  padding: 28px;
+}
+
+app-inicio .grade-jogos {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 280px), 1fr)
+  ) !important;
+  gap: 24px !important;
+}
+
+/* =================================
+   CARTÕES DE JOGOS
+================================= */
+
+app-inicio .cartao-jogo,
+app-biblioteca .cartao-jogo,
+app-pesquisa .cartao-jogo {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+app-inicio .cartao-jogo img,
+app-biblioteca .cartao-jogo img,
+app-pesquisa .cartao-jogo img {
+  width: 100%;
+  height: 230px !important;
+  object-fit: cover;
+}
+
+app-inicio .cartao-jogo h3,
+app-inicio .cartao-jogo h2,
+app-biblioteca .cartao-jogo h2,
+app-pesquisa .cartao-jogo h2 {
+  font-size: 22px !important;
+}
+
+app-inicio .cartao-jogo p,
+app-biblioteca .cartao-jogo p,
+app-pesquisa .cartao-jogo p {
+  font-size: 16px !important;
+}
+
+app-inicio .status,
+app-biblioteca .status,
+app-pesquisa .status {
+  font-size: 14px !important;
+  padding: 7px 12px;
+}
+
+/* =================================
+   BOTÕES E CAMPOS
+================================= */
+
+app-inicio button,
+app-inicio .botao,
+app-biblioteca button,
+app-biblioteca .botao,
+app-pesquisa button,
+app-pesquisa .botao {
+  font-size: 16px !important;
+  padding: 12px 20px;
+}
+
+app-biblioteca input,
+app-biblioteca select,
+app-biblioteca textarea,
+app-pesquisa input,
+app-pesquisa select {
+  font-size: 17px !important;
+  min-height: 48px;
+}
+
+/* =================================
+   LOGIN E CADASTRO
+================================= */
+
+app-login,
+app-cadastro {
+  display: block;
+  min-height: 100vh;
+}
+
+app-login .cartao,
+app-login .card,
+app-login .login-card,
+app-login .caixa-login,
+app-login .formulario,
+app-cadastro .cartao,
+app-cadastro .card,
+app-cadastro .cadastro-card,
+app-cadastro .caixa-cadastro,
+app-cadastro .formulario {
+  width: 100%;
+  max-width: 560px !important;
+  padding: 40px !important;
+  border-radius: 16px;
+}
+
+app-login form,
+app-cadastro form {
+  width: 100%;
+}
+
+app-login h1,
+app-cadastro h1 {
+  font-size: 36px !important;
+}
+
+app-login h2,
+app-cadastro h2 {
+  font-size: 28px !important;
+}
+
+app-login p,
+app-cadastro p,
+app-login label,
+app-cadastro label {
+  font-size: 17px !important;
+}
+
+app-login input,
+app-cadastro input {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 16px !important;
+  font-size: 17px !important;
+}
+
+app-login button,
+app-cadastro button {
+  min-height: 50px;
+  font-size: 18px !important;
+  padding: 14px 20px;
+}
+
+app-login a,
+app-cadastro a {
+  font-size: 16px !important;
+}
+
+/* =================================
+   MONITORES GRANDES
+================================= */
+
+@media (min-width: 1920px) {
+
+  app-inicio main,
+  app-inicio .conteudo,
+  app-biblioteca main,
+  app-biblioteca .conteudo,
+  app-pesquisa main,
+  app-pesquisa .conteudo {
+    max-width: 1800px !important;
+  }
+
+  app-inicio .cartao-jogo img,
+  app-biblioteca .cartao-jogo img,
+  app-pesquisa .cartao-jogo img {
+    height: 260px !important;
+  }
+}
+
+/* =================================
+   TABLETS
+================================= */
+
+@media (max-width: 1024px) {
+
+  app-inicio .grade-estatisticas,
+  app-inicio .estatisticas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  app-inicio .grade-jogos,
+  app-biblioteca .grade-jogos,
+  app-pesquisa .grade-jogos {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, 260px), 1fr)
+    );
+  }
+}
+
+/* =================================
+   CELULARES
+================================= */
+
+@media (max-width: 600px) {
+
+  app-menu nav,
+  app-menu .menu,
+  app-menu .navbar {
+    min-height: auto !important;
+    padding: 16px !important;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  app-menu .logo {
+    font-size: 25px !important;
+  }
+
+  app-menu a {
+    font-size: 14px !important;
+  }
+
+  app-inicio main,
+  app-inicio .conteudo,
+  app-biblioteca main,
+  app-biblioteca .conteudo,
+  app-pesquisa main,
+  app-pesquisa .conteudo {
+    width: 100% !important;
+    padding: 20px 16px !important;
+  }
+
+  app-inicio h1,
+  app-biblioteca h1,
+  app-pesquisa h1 {
+    font-size: 28px !important;
+  }
+
+  app-inicio .banner,
+  app-inicio .boas-vindas,
+  app-inicio .banner-boas-vindas {
+    padding: 24px !important;
+    min-height: auto;
+  }
+
+  app-inicio .grade-estatisticas,
+  app-inicio .estatisticas {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  app-inicio .cartao-estatistica,
+  app-inicio .card-estatistica,
+  app-inicio .estatistica {
+    min-height: 110px;
+    padding: 16px !important;
+  }
+
+  app-inicio .valor,
+  app-inicio .numero,
+  app-inicio .valor-estatistica {
+    font-size: 30px !important;
+  }
+
+  app-inicio .grade-jogos,
+  app-biblioteca .grade-jogos,
+  app-pesquisa .grade-jogos {
+    grid-template-columns: 1fr !important;
+  }
+
+  app-login .cartao,
+  app-login .card,
+  app-login .login-card,
+  app-login .caixa-login,
+  app-login .formulario,
+  app-cadastro .cartao,
+  app-cadastro .card,
+  app-cadastro .cadastro-card,
+  app-cadastro .caixa-cadastro,
+  app-cadastro .formulario {
+    max-width: 100% !important;
+    padding: 24px !important;
+  }
+
+  app-login h1,
+  app-cadastro h1 {
+    font-size: 28px !important;
+  }
+}

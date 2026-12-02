@@ -1,0 +1,491 @@
+
+<app-menu></app-menu>
+
+<main class="conteudo">
+
+  <!-- Cabeçalho -->
+
+  <header class="cabecalho">
+
+    <div>
+
+      <h1>Minha biblioteca</h1>
+
+      <p>Gerencie todos os seus jogos em um só lugar.</p>
+
+    </div>
+
+    <a routerLink="/pesquisa" class="botao">
+      + Adicionar jogos
+    </a>
+
+  </header>
+
+  <!-- Área de filtros -->
+
+  <section class="filtros">
+
+    <input
+      class="campo-pesquisa"
+      type="text"
+      aria-label="Pesquisar jogos"
+      placeholder="Pesquisar por nome ou tag..."
+      [(ngModel)]="termoPesquisa"
+    >
+
+    <!-- Filtros de status -->
+
+    <div class="filtros-status">
+
+      <button
+        class="filtro todos"
+        [class.ativo]="filtroStatus === 'Todos'"
+        (click)="selecionarStatus('Todos')"
+      >
+        Todos
+      </button>
+
+      @for (status of statusDisponiveis; track status) {
+
+        <button
+          class="filtro"
+          [class]="classeStatus(status)"
+          [class.ativo]="filtroStatus === status"
+          (click)="selecionarStatus(status)"
+        >
+          {{ status }}
+        </button>
+
+      }
+
+    </div>
+
+    <!-- Plataforma e ordenação -->
+
+    <div class="opcoes-filtros">
+
+      <div class="grupo-filtro">
+
+        <label for="filtro-plataforma">
+          Plataforma
+        </label>
+
+        <select
+          id="filtro-plataforma"
+          [(ngModel)]="filtroPlataforma"
+        >
+
+          <option value="Todas">
+            Todas as plataformas
+          </option>
+
+          @for (
+            plataforma of plataformasDisponiveis;
+            track plataforma
+          ) {
+
+            <option [value]="plataforma">
+              {{ plataforma }}
+            </option>
+
+          }
+
+        </select>
+
+      </div>
+
+      <div class="grupo-filtro">
+
+        <label for="ordenacao">
+          Ordenar por
+        </label>
+
+        <select
+          id="ordenacao"
+          [(ngModel)]="ordenacao"
+        >
+
+          <option value="recentes">
+            Mais recentes
+          </option>
+
+          <option value="antigos">
+            Mais antigos
+          </option>
+
+          <option value="nome-az">
+            Nome (A-Z)
+          </option>
+
+          <option value="nome-za">
+            Nome (Z-A)
+          </option>
+
+          <option value="maior-nota">
+            Maior avaliação
+          </option>
+
+          <option value="menor-nota">
+            Menor avaliação
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <button
+      class="limpar-filtros"
+      (click)="limparFiltros()"
+    >
+      Limpar filtros
+    </button>
+
+  </section>
+
+  <!-- Quantidade de jogos -->
+
+  <p class="quantidade">
+
+    Exibindo {{ jogosFiltrados.length }}
+    de {{ jogos.length }} jogo(s)
+
+  </p>
+
+  <!-- Biblioteca vazia -->
+
+  @if (jogos.length === 0) {
+
+    <div class="biblioteca-vazia">
+
+      <div class="icone">🎮</div>
+
+      <h2>Sua biblioteca está vazia</h2>
+
+      <p>Adicione jogos para começar sua jornada.</p>
+
+      <a routerLink="/pesquisa" class="botao">
+        Descobrir jogos
+      </a>
+
+    </div>
+
+  } @else if (jogosFiltrados.length === 0) {
+
+    <!-- Nenhum resultado encontrado -->
+
+    <div class="biblioteca-vazia">
+
+      <div class="icone">🔎</div>
+
+      <h2>Nenhum jogo encontrado</h2>
+
+      <p>Tente utilizar outros filtros.</p>
+
+      <button
+        class="botao"
+        (click)="limparFiltros()"
+      >
+        Limpar filtros
+      </button>
+
+    </div>
+
+  } @else {
+
+    <!-- Listagem de jogos -->
+
+    <div class="grade-jogos">
+
+      @for (jogo of jogosFiltrados; track jogo.id) {
+
+        <article class="cartao-jogo">
+
+          @if (jogo.capa) {
+
+            <img
+              class="capa"
+              [src]="jogo.capa"
+              [alt]="jogo.nome"
+              loading="lazy"
+            >
+
+          } @else {
+
+            <div class="sem-capa">
+              🎮
+            </div>
+
+          }
+
+          <div class="informacoes">
+
+            <h2>{{ jogo.nome }}</h2>
+
+            <div class="linha-status">
+
+              <span
+                class="status"
+                [class]="classeStatus(jogo.status)"
+              >
+                {{ jogo.status }}
+              </span>
+
+              <span class="avaliacao">
+
+                @if (jogo.avaliacao !== null) {
+
+                  ⭐ {{ jogo.avaliacao }}/10
+
+                } @else {
+
+                  Sem avaliação
+
+                }
+
+              </span>
+
+            </div>
+
+            <p class="plataforma">
+
+              Plataforma:
+              {{ jogo.plataformaEscolhida || 'Não definida' }}
+
+            </p>
+
+            <!-- Tags -->
+
+            <div class="tags">
+
+              @for (tag of jogo.tags; track $index) {
+
+                <span class="tag">
+                  {{ tag }}
+                </span>
+
+              }
+
+            </div>
+
+            <!-- Observações -->
+
+            @if (jogo.observacoes) {
+
+              <p class="observacoes">
+                {{ jogo.observacoes }}
+              </p>
+
+            }
+
+            <!-- Botões -->
+
+            <div class="acoes">
+
+              <button
+                class="botao-editar"
+                (click)="editarJogo(jogo)"
+              >
+                Editar
+              </button>
+
+              <button
+                class="botao-excluir"
+                (click)="excluirJogo(jogo)"
+              >
+                Excluir
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+  }
+
+</main>
+
+<!-- Modal de edição -->
+
+@if (jogoEditando; as jogo) {
+
+  <div class="modal-fundo">
+
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-edicao"
+    >
+
+      <header class="modal-cabecalho">
+
+        <h2 id="titulo-edicao">
+          Editar jogo
+        </h2>
+
+        <button
+          class="fechar"
+          aria-label="Fechar"
+          (click)="cancelarEdicao()"
+        >
+          ×
+        </button>
+
+      </header>
+
+      <h3>{{ jogo.nome }}</h3>
+
+      <form (ngSubmit)="salvarEdicao()">
+
+        <!-- Status -->
+
+        <div class="campo">
+
+          <label for="status">
+            Status
+          </label>
+
+          <select
+            id="status"
+            name="status"
+            [(ngModel)]="jogo.status"
+          >
+
+            @for (status of statusDisponiveis; track status) {
+
+              <option [value]="status">
+                {{ status }}
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+        <!-- Plataforma -->
+
+        <div class="campo">
+
+          <label for="plataforma">
+            Plataforma
+          </label>
+
+          <select
+            id="plataforma"
+            name="plataforma"
+            [(ngModel)]="jogo.plataformaEscolhida"
+          >
+
+            <option value="">
+              Selecione uma plataforma
+            </option>
+
+            @for (plataforma of jogo.plataformas; track $index) {
+
+              <option [value]="plataforma">
+                {{ plataforma }}
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+        <!-- Avaliação -->
+
+        <div class="campo">
+
+          <label for="avaliacao">
+            Avaliação pessoal (0 a 10)
+          </label>
+
+          <input
+            id="avaliacao"
+            type="number"
+            name="avaliacao"
+            min="0"
+            max="10"
+            step="0.1"
+            placeholder="Sem avaliação"
+            [(ngModel)]="jogo.avaliacao"
+          >
+
+        </div>
+
+        <!-- Tags -->
+
+        <div class="campo">
+
+          <label for="tags">
+            Tags
+          </label>
+
+          <input
+            id="tags"
+            type="text"
+            name="tags"
+            placeholder="Favorito, RPG, Mundo aberto"
+            [(ngModel)]="textoTags"
+          >
+
+          <small>
+            Separe as tags por vírgulas.
+          </small>
+
+        </div>
+
+        <!-- Observações -->
+
+        <div class="campo">
+
+          <label for="observacoes">
+            Observações
+          </label>
+
+          <textarea
+            id="observacoes"
+            name="observacoes"
+            rows="4"
+            placeholder="Escreva suas observações..."
+            [(ngModel)]="jogo.observacoes"
+          ></textarea>
+
+        </div>
+
+        <!-- Ações do modal -->
+
+        <div class="acoes-modal">
+
+          <button
+            type="button"
+            class="botao-cancelar"
+            (click)="cancelarEdicao()"
+          >
+            Cancelar
+          </button>
+
+          <button
+            type="submit"
+            class="botao-salvar"
+          >
+            Salvar alterações
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+}

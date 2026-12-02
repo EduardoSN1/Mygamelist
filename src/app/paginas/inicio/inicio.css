@@ -1,0 +1,340 @@
+
+/* Conteúdo principal */
+
+.conteudo {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+/* Boas-vindas */
+
+.boas-vindas {
+  background: linear-gradient(
+    110deg,
+    #172554,
+    #1e3a8a,
+    #111827
+  );
+
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 40px;
+  margin-bottom: 40px;
+}
+
+.boas-vindas h1 {
+  font-size: 36px;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.boas-vindas p {
+  color: #cbd5e1;
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+
+/* Botões */
+
+.botao {
+  display: inline-block;
+  background-color: #3b82f6;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.botao:hover {
+  background-color: #2563eb;
+}
+
+/* Estatísticas */
+
+.estatisticas {
+  margin-bottom: 40px;
+}
+
+.estatisticas h2 {
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.grade-estatisticas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cartao {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-left: 4px solid;
+  border-radius: 12px;
+  padding: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  transition: 0.2s;
+}
+
+.cartao:hover {
+  transform: translateY(-3px);
+}
+
+.cartao span {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.cartao strong {
+  font-size: 36px;
+  font-weight: bold;
+}
+
+/* Cores das estatísticas */
+
+.total {
+  border-left-color: #3b82f6;
+  color: #3b82f6;
+}
+
+.quero-jogar {
+  border-left-color: #eab308;
+  color: #eab308;
+}
+
+.jogando {
+  border-left-color: #22c55e;
+  color: #22c55e;
+}
+
+.finalizados {
+  border-left-color: #ef4444;
+  color: #ef4444;
+}
+
+.abandonados {
+  border-left-color: #f97316;
+  color: #f97316;
+}
+
+.avaliacao {
+  border-left-color: #a78bfa;
+  color: #a78bfa;
+}
+
+/* Jogos recentes */
+
+.recentes {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.cabecalho-secao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cabecalho-secao h2 {
+  font-size: 22px;
+}
+
+.cabecalho-secao a {
+  color: #60a5fa;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.cabecalho-secao a:hover {
+  text-decoration: underline;
+}
+
+/* Biblioteca vazia */
+
+.biblioteca-vazia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 50px 20px;
+}
+
+.biblioteca-vazia .icone {
+  font-size: 60px;
+}
+
+.biblioteca-vazia h3 {
+  font-size: 20px;
+}
+
+.biblioteca-vazia p {
+  color: #94a3b8;
+}
+
+/* Grade dos jogos recentes */
+
+.grade-recentes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Cartão de jogo */
+
+.jogo-recente {
+  background-color: #111827;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  transition: 0.2s;
+}
+
+.jogo-recente:hover {
+  transform: translateY(-4px);
+  border-color: #3b82f6;
+}
+
+/* Capas */
+
+.capa-recente {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+}
+
+.sem-capa-recente {
+  height: 170px;
+  background-color: #0f172a;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 48px;
+}
+
+/* Informações dos jogos */
+
+.informacoes-recente {
+  padding: 18px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.informacoes-recente h3 {
+  font-size: 17px;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.plataforma-recente {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.nota-recente {
+  color: #eab308;
+  font-size: 14px;
+}
+
+/* Status dos jogos */
+
+.status-recente {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status-quero-jogar {
+  color: #eab308;
+  background-color: rgba(234, 179, 8, 0.15);
+}
+
+.status-jogando {
+  color: #22c55e;
+  background-color: rgba(34, 197, 94, 0.15);
+}
+
+.status-finalizado {
+  color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.15);
+}
+
+.status-abandonado {
+  color: #f97316;
+  background-color: rgba(249, 115, 22, 0.15);
+}
+
+/* Responsividade */
+
+@media (max-width: 1100px) {
+
+  .grade-recentes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .conteudo {
+    padding: 20px;
+  }
+
+  .grade-estatisticas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .boas-vindas {
+    padding: 24px;
+  }
+
+  .boas-vindas h1 {
+    font-size: 28px;
+  }
+
+  .recentes {
+    padding: 20px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .grade-estatisticas {
+    grid-template-columns: 1fr;
+  }
+
+  .grade-recentes {
+    grid-template-columns: 1fr;
+  }
+
+  .cabecalho-secao {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}

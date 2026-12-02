@@ -1,0 +1,159 @@
+
+<app-menu></app-menu>
+
+<main class="conteudo">
+
+  <section class="boas-vindas">
+
+    <h1>Bem-vindo, {{ nome }}!</h1>
+
+    <p>Sua biblioteca que NÃO É A STEAM.</p>
+
+    <a routerLink="/pesquisa" class="botao">
+      + Adicionar jogos
+    </a>
+
+  </section>
+
+  <!-- Estatísticas -->
+
+  <section class="estatisticas">
+
+    <h2>Suas estatísticas</h2>
+
+    <div class="grade-estatisticas">
+
+      <div class="cartao total">
+        <span>Total de jogos</span>
+        <strong>{{ totalJogos }}</strong>
+      </div>
+
+      <div class="cartao quero-jogar">
+        <span>Quero jogar</span>
+        <strong>{{ queroJogar }}</strong>
+      </div>
+
+      <div class="cartao jogando">
+        <span>Jogando</span>
+        <strong>{{ jogando }}</strong>
+      </div>
+
+      <div class="cartao finalizados">
+        <span>Finalizados</span>
+        <strong>{{ finalizados }}</strong>
+      </div>
+
+      <div class="cartao abandonados">
+        <span>Abandonados</span>
+        <strong>{{ abandonados }}</strong>
+      </div>
+
+      <div class="cartao avaliacao">
+        <span>Avaliação média</span>
+        <strong>{{ avaliacaoMedia }}</strong>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Jogos recentes -->
+
+  <section class="recentes">
+
+    <div class="cabecalho-secao">
+
+      <h2>Adicionados recentemente</h2>
+
+      <a routerLink="/biblioteca">
+        Ver biblioteca
+      </a>
+
+    </div>
+
+    @if (jogosRecentes.length === 0) {
+
+      <div class="biblioteca-vazia">
+
+        <div class="icone">🎮</div>
+
+        <h3>Sua biblioteca ainda está vazia</h3>
+
+        <p>Adicione jogos para começar sua jornada.</p>
+
+        <a routerLink="/pesquisa" class="botao">
+          Descobrir jogos
+        </a>
+
+      </div>
+
+    } @else {
+
+      <div class="grade-recentes">
+
+        @for (jogo of jogosRecentes; track jogo.id) {
+
+          <article class="jogo-recente">
+
+            @if (jogo.capa) {
+
+              <img
+                class="capa-recente"
+                [src]="jogo.capa"
+                [alt]="jogo.nome"
+                loading="lazy"
+              >
+
+            } @else {
+
+              <div class="sem-capa-recente">
+                🎮
+              </div>
+
+            }
+
+            <div class="informacoes-recente">
+
+              <h3>{{ jogo.nome }}</h3>
+
+              <span
+                class="status-recente"
+                [class]="classeStatus(jogo.status)"
+              >
+                {{ jogo.status }}
+              </span>
+
+              <p class="plataforma-recente">
+
+                {{ jogo.plataformaEscolhida
+                  || 'Plataforma não definida' }}
+
+              </p>
+
+              <p class="nota-recente">
+
+                @if (jogo.avaliacao !== null) {
+
+                  ⭐ {{ jogo.avaliacao }}/10
+
+                } @else {
+
+                  Sem avaliação
+
+                }
+
+              </p>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    }
+
+  </section>
+
+</main>

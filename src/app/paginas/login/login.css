@@ -1,0 +1,126 @@
+
+.pagina-login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+
+  background: radial-gradient(
+    ellipse at top,
+    #172554,
+    var(--fundo-principal) 65%
+  );
+}
+
+.marca {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.marca h1 {
+  font-size: 48px;
+  font-weight: 800;
+}
+
+.marca span {
+  color: var(--azul-principal);
+}
+
+.marca p {
+  color: var(--texto-secundario);
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.cartao-login {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--fundo-cartao);
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px solid #334155;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.cartao-login h2 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.descricao {
+  text-align: center;
+  color: var(--texto-secundario);
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.campo label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.campo input {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--fundo-principal);
+  color: var(--texto-principal);
+  border: 1px solid #334155;
+  outline: none;
+  transition: 0.2s;
+}
+
+.campo input:focus {
+  border-color: var(--azul-principal);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.campo input::placeholder {
+  color: var(--texto-secundario);
+}
+
+.botao-entrar {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--azul-principal);
+  color: white;
+  font-weight: bold;
+  border: none;
+  transition: 0.2s;
+}
+
+.botao-entrar:hover {
+  background-color: #2563eb;
+}
+
+.cadastro {
+  text-align: center;
+  font-size: 14px;
+  color: var(--texto-secundario);
+  margin-top: 24px;
+}
+
+.cadastro a {
+  color: var(--azul-destaque);
+  font-weight: bold;
+}
+
+.cadastro a:hover {
+  text-decoration: underline;
+}
+
+footer {
+  margin-top: 30px;
+  color: var(--texto-secundario);
+  font-size: 12px;
+  text-align: center;
+}

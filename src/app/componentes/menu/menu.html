@@ -1,0 +1,40 @@
+
+<header class="menu">
+
+  <a class="logo" routerLink="/inicio">
+    Game<span>List</span>
+  </a>
+
+  <nav class="navegacao">
+
+    <a routerLink="/inicio" routerLinkActive="ativo">
+      Início
+    </a>
+
+    <a routerLink="/biblioteca" routerLinkActive="ativo">
+      Biblioteca
+    </a>
+
+    <a routerLink="/pesquisa" routerLinkActive="ativo">
+      Pesquisar jogos
+    </a>
+
+  </nav>
+
+  <div class="usuario">
+
+    <div class="avatar">
+      {{ inicial }}
+    </div>
+
+    <span class="nome">
+      {{ nome }}
+    </span>
+
+    <button class="botao-sair" (click)="sair()">
+      Sair
+    </button>
+
+  </div>
+
+</header>

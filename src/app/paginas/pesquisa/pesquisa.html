@@ -1,0 +1,125 @@
+
+<app-menu></app-menu>
+
+<main class="conteudo">
+
+  <div class="cabecalho">
+
+    <h1>Pesquisar jogos</h1>
+
+    <p>Descubra novos jogos para sua biblioteca.</p>
+
+  </div>
+
+  <form class="barra-pesquisa" (ngSubmit)="pesquisar()">
+
+    <input
+      type="text"
+      name="pesquisa"
+      placeholder="Digite o nome de um jogo..."
+      [(ngModel)]="termoPesquisa"
+    >
+
+    <button type="submit" [disabled]="carregando">
+      Pesquisar
+    </button>
+
+  </form>
+
+  <h2>{{ titulo }}</h2>
+
+  @if (carregando) {
+
+    <div class="mensagem">
+      Carregando jogos...
+    </div>
+
+  } @else if (erro) {
+
+    <div class="mensagem erro">
+      {{ erro }}
+    </div>
+
+  } @else if (jogos.length === 0) {
+
+    <div class="mensagem">
+      Nenhum jogo encontrado.
+    </div>
+
+  } @else {
+
+    <div class="grade-jogos">
+
+      @for (jogo of jogos; track jogo.id) {
+
+        <article class="cartao-jogo">
+
+          @if (jogo.background_image) {
+
+            <img
+              class="capa"
+              [src]="jogo.background_image"
+              [alt]="jogo.name"
+              loading="lazy"
+            >
+
+          } @else {
+
+            <div class="sem-capa">
+              🎮
+            </div>
+
+          }
+
+          <div class="informacoes">
+
+            <h3>{{ jogo.name }}</h3>
+
+            <p class="generos">
+              {{ obterGeneros(jogo) }}
+            </p>
+
+            <p class="avaliacao">
+              ⭐ {{ jogo.rating }} / 5
+            </p>
+
+            <button
+              class="botao-adicionar"
+              (click)="adicionar(jogo)"
+              [disabled]="jogoAdicionado(jogo.id)"
+            >
+
+              @if (jogoAdicionado(jogo.id)) {
+
+                ✓ Adicionado
+
+              } @else {
+
+                + Adicionar à biblioteca
+
+              }
+
+            </button>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+  }
+
+  <footer>
+    Dados dos jogos fornecidos pela
+    <a
+      href="https://rawg.io/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      RAWG
+    </a>
+  </footer>
+
+</main>

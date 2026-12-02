@@ -1,0 +1,189 @@
+
+.conteudo {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+.cabecalho {
+  margin-bottom: 30px;
+}
+
+.cabecalho h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.cabecalho p {
+  color: var(--texto-secundario);
+}
+
+/* Barra de pesquisa */
+
+.barra-pesquisa {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.barra-pesquisa input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  background-color: var(--fundo-cartao);
+  color: var(--texto-principal);
+  border: 1px solid #334155;
+  outline: none;
+}
+
+.barra-pesquisa input:focus {
+  border-color: var(--azul-principal);
+}
+
+.barra-pesquisa button {
+  padding: 14px 28px;
+  background-color: var(--azul-principal);
+  color: white;
+  border: none;
+  font-weight: bold;
+}
+
+.barra-pesquisa button:hover {
+  background-color: #2563eb;
+}
+
+h2 {
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+/* Grade de jogos */
+
+.grade-jogos {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(250px, 1fr)
+  );
+  gap: 24px;
+}
+
+/* Cartões */
+
+.cartao-jogo {
+  background-color: var(--fundo-cartao);
+  border: 1px solid #334155;
+  border-radius: 12px;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  transition: 0.2s;
+}
+
+.cartao-jogo:hover {
+  transform: translateY(-5px);
+  border-color: var(--azul-principal);
+}
+
+.capa {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.sem-capa {
+  height: 180px;
+  background-color: var(--fundo-secundario);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 48px;
+}
+
+.informacoes {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+}
+
+.informacoes h3 {
+  font-size: 19px;
+}
+
+.generos {
+  color: var(--texto-secundario);
+  font-size: 13px;
+}
+
+.avaliacao {
+  color: #eab308;
+  font-size: 14px;
+}
+
+/* Botão adicionar */
+
+.botao-adicionar {
+  width: 100%;
+  padding: 12px;
+  margin-top: auto;
+
+  background-color: var(--azul-principal);
+  color: white;
+
+  border: none;
+  font-weight: bold;
+}
+
+.botao-adicionar:hover {
+  background-color: #2563eb;
+}
+
+.botao-adicionar:disabled {
+  background-color: #166534;
+  color: #86efac;
+  cursor: default;
+}
+
+/* Mensagens */
+
+.mensagem {
+  padding: 50px 20px;
+  text-align: center;
+  color: var(--texto-secundario);
+}
+
+.erro {
+  color: #ef4444;
+}
+
+footer {
+  margin-top: 40px;
+  text-align: center;
+  color: var(--texto-secundario);
+  font-size: 13px;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+
+  .conteudo {
+    padding: 20px;
+  }
+
+  .barra-pesquisa {
+    flex-direction: column;
+  }
+
+  .grade-jogos {
+    grid-template-columns: 1fr;
+  }
+
+}
